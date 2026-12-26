@@ -1,0 +1,8 @@
+module
+
+public import DirectedJecker.Results
+
+#print axioms DirectedJecker.reproductive_value_identity
+#print axioms DirectedJecker.min_reproductive_value_bound
+#print axioms DirectedJecker.max_reproductive_value_bound
+#print axioms DirectedJecker.doubly_stochastic_fixation

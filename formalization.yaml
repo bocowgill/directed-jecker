@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Reproductive values bound fixation on weighted directed graphs"
+  description: >-
+    In the birth-death Moran process with a shared strongly connected
+    row-stochastic replacement kernel, the neutral singleton fixation
+    probabilities are the positive normalized reproductive values and
+    determine neutral fixation from every mutant set. For every beneficial
+    fitness, each neutral minimum has singleton fixation at most the
+    well-mixed benchmark and each neutral maximum has fixation at least
+    that benchmark. The bounds are strict unless the kernel is doubly
+    stochastic. For doubly stochastic kernels the well-mixed formula holds
+    from every initial mutant set.
+  authors: [Bo Cowgill]
+  responsible_maintainers: [Bo Cowgill]
+  license: Apache-2.0
+classification:
+  arxiv: [q-bio.PE, math.PR]
+  msc2020: ["92D15", "60J10", "05C81"]
+sources:
+  - title: "No universal amplifier of selection for birth-death updating"
+    id: "https://github.com/bocowgill/jecker-universal-amplifier/blob/66b4a6fec67ced1252cacaf69dfcec2c1029418b/Proof.tex"
+    type: original-proof
+    relationship: other
+    location: "Page 2, Directed and weighted populations"
+    note: "States and proves the directed comparison formally developed here. Priority across the literature is unknown."
+  - title: "Fixation probabilities in graph-structured populations under weak selection"
+    id: "https://doi.org/10.1371/journal.pcbi.1008695"
+    type: paper
+    relationship: background
+    note: "Discusses reproductive values and neutral fixation on weighted directed graphs."
+    author_endorsement: not-contacted
+  - title: "Amplifiers of selection"
+    id: "https://doi.org/10.1098/rspa.2015.0114"
+    authors: [Ben Adlam, Krishnendu Chatterjee, Martin A. Nowak]
+    type: paper
+    relationship: background
+    note: "Studies upper bounds for amplification under adversarial initial placement."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/bocowgill/jecker-universal-amplifier/tree/66b4a6fec67ced1252cacaf69dfcec2c1029418b"
+    relationship: builds-on
+    note: "The earlier Lean package covers simple undirected graphs and its companion paper gives the directed theorem."
+status:
+  scope: >-
+    Four selected declarations cover the reproductive-value identity, the
+    upper bound for each neutral minimum, the lower bound for each neutral
+    maximum, and the exact doubly stochastic formula from every mutant set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Lean 4, Mathlib, and Comparator."
+  notes: >-
+    Bo Cowgill directed the investigation. OpenAI Codex developed the
+    Lean proof and assembled the package.
+fidelity:
+  divergences: >-
+    The weights are a shared row-stochastic real matrix. The positive
+    support is strongly connected, self-replacement is permitted and the
+    population has at least one site. The singleton comparisons assume
+    beneficial fitness r > 1. The reproductive identity concerns r = 1.
+    The equality case states the full mutant-set cardinality formula.
+review:
+  status: self-assessed
+  notes: "Draft metadata for a Lean-verified, AI-assisted formalization."
+alignment:
+  statements:
+    - source: "Balance and fixation identity for reproductive values"
+      lean: DirectedJecker.reproductive_value_identity
+      module: Solution
+      status: proved
+    - source: "The directed theorem, neutral minimum"
+      lean: DirectedJecker.min_reproductive_value_bound
+      module: Solution
+      status: proved
+    - source: "The directed theorem, neutral maximum"
+      lean: DirectedJecker.max_reproductive_value_bound
+      module: Solution
+      status: proved
+    - source: "The directed theorem, doubly stochastic equality case"
+      lean: DirectedJecker.doubly_stochastic_fixation
+      module: Solution
+      status: proved

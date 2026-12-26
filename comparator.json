@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DirectedJecker.reproductive_value_identity",
+    "DirectedJecker.min_reproductive_value_bound",
+    "DirectedJecker.max_reproductive_value_bound",
+    "DirectedJecker.doubly_stochastic_fixation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
