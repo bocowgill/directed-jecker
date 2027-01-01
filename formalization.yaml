@@ -21,10 +21,10 @@ classification:
 sources:
   - title: "No universal amplifier of selection for birth-death updating"
     id: "https://github.com/bocowgill/jecker-universal-amplifier/blob/66b4a6fec67ced1252cacaf69dfcec2c1029418b/Proof.tex"
-    type: original-proof
-    relationship: other
+    type: paper
+    relationship: formalizes
     location: "Page 2, Directed and weighted populations"
-    note: "States and proves the directed comparison formally developed here. Priority across the literature is unknown."
+    note: "States and proves the directed comparison formalized in this submission."
   - title: "Fixation probabilities in graph-structured populations under weak selection"
     id: "https://doi.org/10.1371/journal.pcbi.1008695"
     type: paper
